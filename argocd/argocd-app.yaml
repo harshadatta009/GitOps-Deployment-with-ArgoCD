@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gitops-demo-app
+  namespace: argocd
+  # Cascade deletion: removing this manifest also removes the deployed resources
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+
+  source:
+    # ── Replace with your actual GitHub repository URL ──────────────────────
+    repoURL: https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git
+    targetRevision: main
+    path: k8s
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+
+  syncPolicy:
+    automated:
+      # Automatically roll back if the live state drifts from Git
+      selfHeal: true
+      # Automatically create resources that exist in Git but not in the cluster
+      prune: true
+    syncOptions:
+      # Create the destination namespace if it doesn't exist
+      - CreateNamespace=true
+      # Apply server-side validation before syncing
+      - ServerSideApply=true
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
