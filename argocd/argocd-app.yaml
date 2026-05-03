@@ -11,7 +11,7 @@ spec:
 
   source:
     # ── Replace with your actual GitHub repository URL ──────────────────────
-    repoURL: https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git
+    repoURL: https://github.com/harshadatta009/GitOps-Deployment-with-ArgoCD.git
     targetRevision: main
     path: k8s
 
