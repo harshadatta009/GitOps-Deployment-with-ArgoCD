@@ -4,6 +4,8 @@ A portfolio project demonstrating a complete GitOps pipeline using **GitHub Acti
 
 ## Architecture
 
+![GitOps CI/CD architecture diagram](diagram.png)
+
 ```
 Developer push
       │
